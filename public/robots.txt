@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-eng-zeyad.vercel.app/sitemap.xml

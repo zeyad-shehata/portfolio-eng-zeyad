@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="22" fill="#07080D"/>
+  <rect x="2" y="2" width="96" height="96" rx="20" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Z geometry -->
+  <path d="M18 28H50L22 72H50" stroke="#F4F6FA" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- S geometry with precision cyan-gold accent -->
+  <path d="M82 32C82 28 76 26 69 26C61 26 56 30 56 36C56 42 62 45 70 47C78 49 84 53 84 60C84 68 77 73 68 73C60 73 55 70 53 66" stroke="#38BDF8" stroke-width="7.5" stroke-linecap="round"/>
+  <circle cx="82" cy="24" r="3.5" fill="#E5B869"/>
+</svg>
