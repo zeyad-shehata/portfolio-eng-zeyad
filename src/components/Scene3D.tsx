@@ -35,7 +35,7 @@ export const Scene3D: React.FC = () => {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, isMobile ? 9.5 : 7.6);
+    camera.position.set(0, 0, isMobile ? 11.2 : 7.6);
 
     // Lighting rig
     const ambient = new THREE.AmbientLight(0xffffff, 0.55);
@@ -62,10 +62,12 @@ export const Scene3D: React.FC = () => {
     const coreMat = new THREE.MeshStandardMaterial({
       color: 0x0d1526,
       emissive: 0x0ea5e9,
-      emissiveIntensity: 0.24,
+      emissiveIntensity: isMobile ? 0.14 : 0.24,
       metalness: 0.82,
-      roughness: 0.22,
+      roughness: 0.26,
       flatShading: true,
+      transparent: isMobile,
+      opacity: isMobile ? 0.36 : 1,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     coreGroup.add(coreMesh);
@@ -76,7 +78,7 @@ export const Scene3D: React.FC = () => {
       color: 0x38bdf8,
       wireframe: true,
       transparent: true,
-      opacity: 0.22,
+      opacity: isMobile ? 0.15 : 0.22,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     coreGroup.add(wireMesh);
