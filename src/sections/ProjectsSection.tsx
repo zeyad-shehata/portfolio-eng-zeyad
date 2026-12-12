@@ -1,193 +1,291 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, FileCode2, Github } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { ProjectCategory, ProjectItem } from '../data/types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { SectionHeading } from '../components/SectionHeading';
 import { CaseStudyModal } from '../components/CaseStudyModal';
-import { SpotlightCard } from '../components/SpotlightCard';
 
-type FilterId = 'all' | ProjectCategory;
+type FilterTab = 'featured' | 'all' | ProjectCategory;
 
-const FILTERS: { id: FilterId; label: { en: string; ar: string } }[] = [
-  { id: 'all', label: { en: 'All Projects', ar: 'جميع المشاريع' } },
-  { id: 'featured', label: { en: 'Featured Products', ar: 'المنتجات المميزة' } },
-  { id: 'fullstack', label: { en: 'Full-Stack', ar: 'تطوير Full-Stack' } },
-  { id: 'ai-ml', label: { en: 'AI & ML', ar: 'الذكاء الاصطناعي' } },
-  { id: 'academic', label: { en: 'Robotics & Academic', ar: 'الروبوتات والأكاديمي' } },
-  { id: 'concepts', label: { en: 'Product Concepts', ar: 'تصورات المنتجات' } },
-];
+const POLAROID_MEDIA: Record<
+  string,
+  {
+    image?: string;
+    shortTitle?: { en: string; ar: string };
+    badgeBg: string;
+    badgeText: string;
+    tilt: number;
+    gradient: string;
+  }
+> = {
+  'rovi-kitchen': {
+    image: '/assets/projects/rovi-kitchen.jpg',
+    shortTitle: { en: 'Rovi Kitchen', ar: 'روفي كيتشن' },
+    badgeBg: '#FACC15',
+    badgeText: '#111318',
+    tilt: -3,
+    gradient: 'from-amber-900 to-stone-900',
+  },
+  'serpantinum-linux': {
+    image: '/assets/projects/serpantinum-linux.jpg',
+    shortTitle: { en: 'Serpantinum Linux', ar: 'سيربانتينوم لينكس' },
+    badgeBg: '#93C5FD',
+    badgeText: '#111318',
+    tilt: 1.8,
+    gradient: 'from-slate-900 to-sky-950',
+  },
+  calmera: {
+    image: '/assets/projects/calmera-commerce.jpg',
+    shortTitle: { en: 'Calmera Commerce', ar: 'منصة كالميرا' },
+    badgeBg: '#E5E7EB',
+    badgeText: '#111318',
+    tilt: -2.2,
+    gradient: 'from-slate-800 to-slate-900',
+  },
+  'cv-embedded': {
+    image: '/assets/projects/cv-robotics.jpg',
+    shortTitle: { en: 'CV & Arduino Lab', ar: 'الرؤية الحاسوبية و Arduino' },
+    badgeBg: '#A7F3D0',
+    badgeText: '#111318',
+    tilt: 2.4,
+    gradient: 'from-cyan-900 to-slate-900',
+  },
+  'robotics-championship': {
+    image: '/assets/projects/cv-robotics.jpg',
+    shortTitle: { en: 'Robotics 2nd Place', ar: 'فريق الروبوتات (المركز 2)' },
+    badgeBg: '#FDE68A',
+    badgeText: '#111318',
+    tilt: -1.8,
+    gradient: 'from-amber-700 to-slate-900',
+  },
+  'ml-nlp-lab': {
+    badgeBg: '#DDD6FE',
+    badgeText: '#111318',
+    tilt: 2.1,
+    gradient: 'from-indigo-950 via-slate-900 to-sky-950',
+  },
+  'automithion-pipeline': {
+    badgeBg: '#BAE6FD',
+    badgeText: '#111318',
+    tilt: -2.5,
+    gradient: 'from-slate-900 via-zinc-900 to-slate-800',
+  },
+  'medical-coordination': {
+    badgeBg: '#FECACA',
+    badgeText: '#111318',
+    tilt: 1.6,
+    gradient: 'from-rose-950 via-slate-900 to-slate-950',
+  },
+  'tv-launcher-controller': {
+    badgeBg: '#E2E8F0',
+    badgeText: '#111318',
+    tilt: -2,
+    gradient: 'from-slate-900 via-indigo-950 to-slate-950',
+  },
+  'offline-nursery-app': {
+    badgeBg: '#FEF08A',
+    badgeText: '#111318',
+    tilt: 2,
+    gradient: 'from-emerald-950 via-slate-900 to-slate-950',
+  },
+};
 
 export const ProjectsSection: React.FC = () => {
   const { lang, t } = useLanguage();
-  const [filter, setFilter] = useState<FilterId>('all');
-  const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [activeFilter, setActiveFilter] = useState<FilterTab>('featured');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  const tabs: { id: FilterTab; label: string }[] = [
+    { id: 'featured', label: lang === 'ar' ? 'المميزة' : 'Featured' },
+    { id: 'all', label: lang === 'ar' ? `الكل (${PROJECTS.length})` : `All (${PROJECTS.length})` },
+    { id: 'fullstack', label: lang === 'ar' ? 'Full-Stack' : 'Full-Stack' },
+    { id: 'ai-ml', label: lang === 'ar' ? 'AI & رؤية' : 'AI & Vision' },
+    { id: 'concepts', label: lang === 'ar' ? 'تصورات منتجات' : 'Concepts' },
+  ];
 
   const visibleProjects = useMemo(() => {
-    if (filter === 'all') return PROJECTS;
-    if (filter === 'featured') return PROJECTS.filter((p) => p.featured);
-    return PROJECTS.filter((p) => p.category === filter);
-  }, [filter]);
-
-  const statusBadgeStyle = (tone: ProjectItem['statusTone']) => {
-    switch (tone) {
-      case 'live':
-        return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
-      case 'verified':
-        return 'bg-cyan-ice/15 text-cyan-ice border-cyan-ice/30';
-      case 'academic':
-        return 'bg-gold-eng/15 text-gold-eng border-gold-eng/30';
-      case 'concept':
-        return 'bg-slate-500/15 text-slate-300 border-slate-400/25';
+    if (activeFilter === 'featured') {
+      return PROJECTS.filter((p) => p.featured).slice(0, 4);
     }
-  };
+    if (activeFilter === 'all') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeFilter);
+  }, [activeFilter]);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 relative border-t border-white/5">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={lang === 'ar' ? 'معرض المشاريع ودراسات الحالة' : 'FEATURED PROJECTS & CASE STUDIES'}
-          title={
-            lang === 'ar'
-              ? 'أنظمة ومنتجات مبنية بأدلة برمجية حقيقية.'
-              : 'Systems, products, and engineering concepts built with real evidence.'
-          }
-          subtitle={
-            lang === 'ar'
-              ? 'اضغط على أي مشروع لاستعراض دراسة الحالة الكاملة: التحدي، الحل، المعمارية، التقنيات، والحالة الموثّقة.'
-              : 'Select any project to inspect its full case study: challenge, engineering architecture, personal contribution, and verified status.'
-          }
-        />
+    <section id="projects" className="relative py-24 sm:py-32 px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto md:pe-20 lg:pe-28">
+        {/* Header Row matching reel composition */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#5E6875] mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-[#111318]" />
+              <span>{lang === 'ar' ? 'معرض الأعمال' : 'PORTFOLIO POLAROIDS'}</span>
+            </span>
+            <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.04em] text-[#111318] leading-none">
+              {lang === 'ar' ? (
+                <>
+                  أعمال <span className="text-[#6E7785]">مختارة.</span>
+                </>
+              ) : (
+                <>
+                  Selected work<span className="text-[#6E7785]">.</span>
+                </>
+              )}
+            </h2>
+          </div>
 
-        {/* Category Filter Tabs */}
-        <div
-          className="flex flex-wrap gap-2 mb-10"
-          role="tablist"
-          aria-label={lang === 'ar' ? 'تصفية المشاريع' : 'Filter projects by category'}
-        >
-          {FILTERS.map((item) => {
-            const active = filter === item.id;
+          <p className="text-sm sm:text-base text-[#4A5565] max-w-sm leading-relaxed">
+            {lang === 'ar'
+              ? 'مشاريع حقيقية من منصات الطلبات الحية وإضافات لينكس بـ C++23 إلى الرؤية الحاسوبية والروبوتات. اضغط على أي بطاقة لقراءة دراسة الحالة.'
+              : 'Real systems shipped across full-stack commerce, C++23 Linux plugins, computer vision, and championship robotics. Click any Polaroid to inspect the case study.'}
+          </p>
+        </div>
+
+        {/* Clean Frosted Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2 mb-12">
+          {tabs.map((tab) => {
+            const active = activeFilter === tab.id;
             return (
               <button
-                key={item.id}
+                key={tab.id}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(item.id)}
-                className={`min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-medium transition-all border ${
+                onClick={() => setActiveFilter(tab.id)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
                   active
-                    ? 'bg-cyan-ice text-obsidian border-cyan-ice font-semibold'
-                    : 'bg-white/[0.03] text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#111318] text-white shadow-pill'
+                    : 'bg-white/75 text-[#3B4454] border border-white/90 hover:bg-white hover:text-[#111318]'
                 }`}
               >
-                {t(item.label)}
+                {tab.label}
               </button>
             );
           })}
         </div>
 
-        {/* Project Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {visibleProjects.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
-              className={project.id === 'rovi-kitchen' ? 'md:col-span-2 lg:col-span-2' : ''}
-            >
-              <SpotlightCard
-                className={`h-full group rounded-2xl glass-panel p-5 sm:p-6 ${
-                  project.id === 'rovi-kitchen' ? 'border-cyan-ice/30' : ''
-                }`}
+        {/* Tilted Polaroid Cards Floating Over Clouds */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9">
+          {visibleProjects.map((project, index) => {
+            const meta = POLAROID_MEDIA[project.id] || {
+              badgeBg: '#E5E7EB',
+              badgeText: '#111318',
+              tilt: index % 2 === 0 ? -2.2 : 2,
+              gradient: 'from-slate-800 to-slate-950',
+            };
+
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 36, rotate: meta.tilt }}
+                whileInView={{ opacity: 1, y: 0, rotate: meta.tilt }}
+                whileHover={{
+                  y: -10,
+                  rotate: 0,
+                  scale: 1.02,
+                  transition: { type: 'spring', stiffness: 260, damping: 20 },
+                }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: (index % 3) * 0.08 }}
+                onClick={() => setSelectedProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                className="group cursor-pointer bg-white rounded-2xl p-3 pb-4 shadow-polaroid hover:shadow-polaroid-hover border border-white/95 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]"
               >
-                <article className="h-full flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                      <span className="font-mono text-xs text-slate-400">{project.code}</span>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${statusBadgeStyle(
-                          project.statusTone
-                        )}`}
-                      >
-                        {t(project.status)}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-ice transition-colors">
-                      {t(project.title)}
-                    </h3>
-
-                    {project.tagline && (
-                      <p className="text-xs sm:text-sm text-gold-eng font-medium mt-1">
-                        {t(project.tagline)}
-                      </p>
-                    )}
-
-                    <p className="mt-3 text-sm text-slate-300/90 leading-relaxed">
-                      {t(project.shortDescription)}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mt-5">
-                      {project.techStack.slice(0, project.id === 'rovi-kitchen' ? 7 : 5).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slate-300"
-                        >
-                          {tech}
+                {/* Polaroid 4:3 Image Window */}
+                <div
+                  className={`relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-gradient-to-br ${meta.gradient}`}
+                >
+                  {meta.image ? (
+                    <img
+                      src={meta.image}
+                      alt={t(project.title)}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    /* Clean Architectural Blueprint Preview for non-photo projects */
+                    <div className="w-full h-full p-5 flex flex-col justify-between text-white relative overflow-hidden">
+                      <div
+                        className="absolute inset-0 opacity-20"
+                        style={{
+                          backgroundImage:
+                            'linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)',
+                          backgroundSize: '24px 24px',
+                        }}
+                      />
+                      <div className="relative flex items-center justify-between">
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm">
+                          {project.code}
                         </span>
-                      ))}
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-white/75">
+                          {t(project.status)}
+                        </span>
+                      </div>
+                      <div className="relative">
+                        <div className="font-display font-bold text-xl leading-tight">
+                          {t(project.title)}
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {project.techStack.slice(0, 3).map((tech) => (
+                            <span
+                              key={tech}
+                              className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/15 text-white/90"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
+                  )}
+
+                  {/* Top status tag overlay */}
+                  <div className="absolute top-2.5 start-2.5">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-mono font-semibold text-[#111318] shadow-sm">
+                      {t(project.status)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Polaroid White Bottom Strip */}
+                <div className="pt-4 px-1.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-extrabold text-lg text-[#111318] truncate tracking-[-0.02em]">
+                      {meta.shortTitle ? t(meta.shortTitle) : t(project.title)}
+                    </h3>
+                    <p className="text-xs text-[#64748B] truncate mt-0.5">
+                      {project.techStack.slice(0, 3).join(' · ')}
+                    </p>
                   </div>
 
-                  {/* Card Actions */}
-                  <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelected(project)}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-cyan-ice/10 hover:bg-cyan-ice hover:text-obsidian text-cyan-ice text-xs sm:text-sm font-semibold transition-colors"
-                    >
-                      <FileCode2 className="w-4 h-4" />
-                      <span>{lang === 'ar' ? 'دراسة الحالة' : 'Read Case Study'}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
-                          aria-label={`${project.title.en} GitHub`}
-                        >
-                          <Github className="w-4 h-4" />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
-                          aria-label={`${project.title.en} Live Link`}
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </SpotlightCard>
-            </motion.div>
-          ))}
+                  {/* Signature Colored Circular Action Badge */}
+                  <span
+                    style={{
+                      backgroundColor: meta.badgeBg,
+                      color: meta.badgeText,
+                    }}
+                    className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"
+                    aria-hidden="true"
+                  >
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  </span>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
 
-      <CaseStudyModal project={selected} onClose={() => setSelected(null)} />
+      <CaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };

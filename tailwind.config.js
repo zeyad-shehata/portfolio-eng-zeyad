@@ -4,30 +4,35 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#07080D',
-        surface: '#0E1118',
-        elevated: '#141925',
-        cyan: {
-          ice: '#38BDF8',
-          glow: '#0EA5E9',
+        skyday: {
+          top: '#CBE4FD',
+          mid: '#E3F1FE',
+          soft: '#F2F8FE',
         },
-        gold: {
-          eng: '#E5B869',
+        ink: {
+          DEFAULT: '#111318',
+          muted: '#5E6875',
+          subtle: '#8A95A5',
         },
-        novair: {
-          bg: '#0A0B0E',
-          surface: '#111318',
-          lime: '#C8F135',
-          rose: '#B0697A',
-          ink: '#F7F7F5',
+        night: {
+          top: '#162943',
+          mid: '#0F1F35',
+          deep: '#0A1526',
         },
+        sneaker: '#FACC15',
+        pad: '#DC2626',
+        whatsapp: '#25D366',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Syne"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Space Grotesk"', '"Inter"', 'system-ui', 'sans-serif'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
         arabic: ['"Cairo"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+      },
+      boxShadow: {
+        pill: '0 10px 30px -8px rgba(17, 19, 24, 0.14), 0 1px 2px rgba(17, 19, 24, 0.06)',
+        polaroid: '0 24px 48px -16px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08)',
+        'polaroid-hover': '0 32px 64px -16px rgba(15, 23, 42, 0.24), 0 8px 20px -4px rgba(15, 23, 42, 0.1)',
       },
     },
   },

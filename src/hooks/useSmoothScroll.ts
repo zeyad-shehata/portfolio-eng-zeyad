@@ -2,8 +2,7 @@ import { useEffect } from 'react';
 import Lenis from 'lenis';
 
 /**
- * Cinema-grade smooth scrolling via Lenis.
- * Automatically disabled under prefers-reduced-motion; supports native anchor scrolling.
+ * Ultra-smooth inertia scrolling via Lenis tuned for 120fps scroll choreography.
  */
 export function useSmoothScroll(): void {
   useEffect(() => {
@@ -11,10 +10,10 @@ export function useSmoothScroll(): void {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      touchMultiplier: 1.3,
+      wheelMultiplier: 0.92,
+      touchMultiplier: 1.25,
     });
 
     let rafId = 0;
@@ -32,7 +31,7 @@ export function useSmoothScroll(): void {
       const target = document.querySelector(hash);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target as HTMLElement, { offset: -72 });
+        lenis.scrollTo(target as HTMLElement, { offset: -64, duration: 1.25 });
       }
     };
 

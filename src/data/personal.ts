@@ -75,8 +75,11 @@ export const PERSONAL = {
   ],
   contact: {
     email: 'zeyadshehata2507@gmail.com',
-    phoneDisplay: '01094358434',
-    phoneHref: 'tel:+201094358434',
+    whatsappDisplay: '+20 128 188 9356',
+    whatsappRaw: '+2001281889356',
+    whatsappHref: 'https://wa.me/201281889356?text=Hi%20Zeyad%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!',
+    phoneDisplay: '+20 128 188 9356',
+    phoneHref: 'tel:+201281889356',
     github: 'https://github.com/zeyad-shehata',
     linkedin: 'https://www.linkedin.com/in/zeyad-shehata-5aa22133a',
     location: { en: 'Al Mansurah / Galala University — Egypt', ar: 'المنصورة / جامعة الجلالة — مصر' },

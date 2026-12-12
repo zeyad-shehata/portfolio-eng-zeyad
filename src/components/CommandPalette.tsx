@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Copy, FileText, Globe, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { PERSONAL } from '../data/personal';
 import { NOVAIR } from '../data/novair';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -11,6 +12,9 @@ interface CommandPaletteProps {
   onOpenResume: () => void;
 }
 
+/**
+ * Frosted Sky-Glass Quick Command Pill — matches the floating Navbar aesthetic seamlessly.
+ */
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, onOpenResume }) => {
   const { lang, toggleLang } = useLanguage();
   const [query, setQuery] = useState('');
@@ -31,8 +35,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
     () => [
       {
         id: 'projects',
-        label: lang === 'ar' ? 'الانتقال إلى المشاريع ودراسات الحالة' : 'Jump to Featured Projects',
-        tag: 'SECTION',
+        label: lang === 'ar' ? 'الانتقال إلى الأعمال المختارة' : 'Jump to Selected Work',
+        tag: 'WORK',
         run: () => {
           onClose();
           document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
@@ -40,8 +44,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       },
       {
         id: 'novair',
-        label: lang === 'ar' ? 'استكشاف شركة NOVAIR' : 'Explore NOVAIR Company Showcase',
-        tag: 'COMPANY',
+        label: lang === 'ar' ? 'استكشاف شركة NOVAIR' : 'Explore NOVAIR Venture',
+        tag: 'STUDIO',
         run: () => {
           onClose();
           document.querySelector('#novair')?.scrollIntoView({ behavior: 'smooth' });
@@ -49,28 +53,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       },
       {
         id: 'cv',
-        label: lang === 'ar' ? 'فتح السيرة الذاتية الموثّقة (CV)' : 'Open Verified Resume / CV',
+        label: lang === 'ar' ? 'فتح السيرة الذاتية (CV)' : 'Open Curriculum Vitae (CV)',
         tag: 'CV',
-        icon: FileText,
         run: () => {
           onClose();
           onOpenResume();
         },
       },
       {
-        id: 'achievements',
-        label: lang === 'ar' ? 'الإنجازات والشهادات (الروبوتات، DataCamp، AWS)' : 'Achievements & Certifications',
-        tag: 'AWARDS',
+        id: 'whatsapp',
+        label:
+          lang === 'ar'
+            ? `تواصل واتساب: ${PERSONAL.contact.whatsappDisplay}`
+            : `Chat on WhatsApp: ${PERSONAL.contact.whatsappDisplay}`,
+        tag: 'WHATSAPP',
         run: () => {
+          window.open(PERSONAL.contact.whatsappHref, '_blank', 'noopener,noreferrer');
           onClose();
-          document.querySelector('#achievements')?.scrollIntoView({ behavior: 'smooth' });
         },
       },
       {
         id: 'copy-email',
-        label: lang === 'ar' ? `نسخ البريد: ${PERSONAL.contact.email}` : `Copy Email: ${PERSONAL.contact.email}`,
-        tag: 'COPY',
-        icon: Copy,
+        label: lang === 'ar' ? `نسخ الإيميل: ${PERSONAL.contact.email}` : `Copy Email: ${PERSONAL.contact.email}`,
+        tag: 'EMAIL',
         run: () => {
           navigator.clipboard?.writeText(PERSONAL.contact.email);
           onClose();
@@ -80,7 +85,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         id: 'lang',
         label: lang === 'en' ? 'التبديل إلى اللغة العربية (RTL)' : 'Switch to English (LTR)',
         tag: 'LANG',
-        icon: Globe,
         run: () => {
           toggleLang();
           onClose();
@@ -88,9 +92,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       },
       {
         id: 'novair-live',
-        label: lang === 'ar' ? 'فتح موقع NOVAIR المباشر (novair-agency.com)' : 'Open Live NOVAIR Website',
-        tag: 'EXTERNAL',
-        icon: Sparkles,
+        label: lang === 'ar' ? 'فتح موقع novair-agency.com' : 'Open Live novair-agency.com',
+        tag: 'LIVE',
         run: () => {
           window.open(NOVAIR.liveUrl, '_blank', 'noopener,noreferrer');
           onClose();
@@ -104,7 +107,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
     a.label.toLowerCase().includes(query.trim().toLowerCase())
   );
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -112,56 +117,60 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-md flex items-start justify-center pt-20 sm:pt-28 px-4"
+          className="fixed inset-0 z-[120] bg-[#102036]/45 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4"
           role="dialog"
           aria-modal="true"
           aria-label="Quick Command Palette"
         >
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            initial={{ opacity: 0, y: -14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.18 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl bg-[#0D1018] border border-white/15 shadow-2xl overflow-hidden"
+            className="w-full max-w-lg rounded-[24px] bg-white/95 backdrop-blur-xl border border-white text-[#111318] shadow-[0_28px_70px_-18px_rgba(10,21,38,0.35)] overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-              <Search className="w-4 h-4 text-cyan-ice shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#111318]/10">
+              <Search className="w-4 h-4 text-[#5E6875] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={lang === 'ar' ? 'ابحث للانتقال السريع (مشاريع، CV، NOVAIR)...' : 'Type a command or search sections...'}
-                className="w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                placeholder={
+                  lang === 'ar'
+                    ? 'ابحث للانتقال السريع (الأعمال، CV، واتساب)...'
+                    : 'Jump anywhere (work, CV, WhatsApp)...'
+                }
+                className="w-full bg-transparent text-sm text-[#111318] placeholder:text-[#8A95A5] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="w-7 h-7 rounded-full hover:bg-black/5 flex items-center justify-center text-[#5E6875] hover:text-[#111318]"
                 aria-label="Close palette"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="max-h-72 overflow-y-auto p-2 space-y-1">
+            <div className="max-h-80 overflow-y-auto p-2 space-y-0.5">
               {filtered.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={item.run}
-                  className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-start text-sm text-slate-200 hover:bg-cyan-ice/15 hover:text-white transition-colors"
+                  className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-start text-sm font-medium text-[#1E293B] hover:bg-[#E5F2FE] hover:text-[#111318] transition-colors"
                 >
                   <span className="truncate">{item.label}</span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-cyan-ice shrink-0">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#111318]/[0.06] text-[#111318] shrink-0">
                     <span>{item.tag}</span>
                     <ArrowRight className="w-3 h-3" />
                   </span>
                 </button>
               ))}
               {filtered.length === 0 && (
-                <div className="py-8 text-center text-xs text-slate-500">
+                <div className="py-8 text-center text-xs text-[#8A95A5]">
                   {lang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching commands'}
                 </div>
               )}
@@ -169,6 +178,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
