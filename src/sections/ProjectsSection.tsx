@@ -6,6 +6,7 @@ import { ProjectCategory, ProjectItem } from '../data/types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SectionHeading } from '../components/SectionHeading';
 import { CaseStudyModal } from '../components/CaseStudyModal';
+import { SpotlightCard } from '../components/SpotlightCard';
 
 type FilterId = 'all' | ProjectCategory;
 
@@ -89,93 +90,99 @@ export const ProjectsSection: React.FC = () => {
         {/* Project Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {visibleProjects.map((project, idx) => (
-            <motion.article
+            <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25) }}
-              className={`group rounded-2xl glass-panel p-5 sm:p-6 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
-                project.id === 'rovi-kitchen' ? 'md:col-span-2 lg:col-span-2 border-cyan-ice/25' : ''
-              }`}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
+              className={project.id === 'rovi-kitchen' ? 'md:col-span-2 lg:col-span-2' : ''}
             >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="font-mono text-xs text-slate-400">{project.code}</span>
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${statusBadgeStyle(
-                      project.statusTone
-                    )}`}
-                  >
-                    {t(project.status)}
-                  </span>
-                </div>
+              <SpotlightCard
+                className={`h-full group rounded-2xl glass-panel p-5 sm:p-6 ${
+                  project.id === 'rovi-kitchen' ? 'border-cyan-ice/30' : ''
+                }`}
+              >
+                <article className="h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <span className="font-mono text-xs text-slate-400">{project.code}</span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${statusBadgeStyle(
+                          project.statusTone
+                        )}`}
+                      >
+                        {t(project.status)}
+                      </span>
+                    </div>
 
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-ice transition-colors">
-                  {t(project.title)}
-                </h3>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-ice transition-colors">
+                      {t(project.title)}
+                    </h3>
 
-                {project.tagline && (
-                  <p className="text-xs sm:text-sm text-gold-eng font-medium mt-1">
-                    {t(project.tagline)}
-                  </p>
-                )}
+                    {project.tagline && (
+                      <p className="text-xs sm:text-sm text-gold-eng font-medium mt-1">
+                        {t(project.tagline)}
+                      </p>
+                    )}
 
-                <p className="mt-3 text-sm text-slate-300/90 leading-relaxed">
-                  {t(project.shortDescription)}
-                </p>
+                    <p className="mt-3 text-sm text-slate-300/90 leading-relaxed">
+                      {t(project.shortDescription)}
+                    </p>
 
-                <div className="flex flex-wrap gap-1.5 mt-5">
-                  {project.techStack.slice(0, project.id === 'rovi-kitchen' ? 7 : 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slate-300"
+                    <div className="flex flex-wrap gap-1.5 mt-5">
+                      {project.techStack.slice(0, project.id === 'rovi-kitchen' ? 7 : 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slate-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Card Actions */}
+                  <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-cyan-ice/10 hover:bg-cyan-ice hover:text-obsidian text-cyan-ice text-xs sm:text-sm font-semibold transition-colors"
                     >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                      <FileCode2 className="w-4 h-4" />
+                      <span>{lang === 'ar' ? 'دراسة الحالة' : 'Read Case Study'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
 
-              {/* Card Actions */}
-              <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelected(project)}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-cyan-ice/10 hover:bg-cyan-ice hover:text-obsidian text-cyan-ice text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <FileCode2 className="w-4 h-4" />
-                  <span>{lang === 'ar' ? 'دراسة الحالة' : 'Read Case Study'}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
-                      aria-label={`${project.title.en} GitHub`}
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
-                      aria-label={`${project.title.en} Live Link`}
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.article>
+                    <div className="flex items-center gap-2">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
+                          aria-label={`${project.title.en} GitHub`}
+                        >
+                          <Github className="w-4 h-4" />
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
+                          aria-label={`${project.title.en} Live Link`}
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
       </div>

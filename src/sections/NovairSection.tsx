@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2, Layers, Shield, Sparkles } from 'lucide-rea
 import { NOVAIR } from '../data/novair';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NovairMonogram } from '../components/Monograms';
+import { Magnetic } from '../components/Magnetic';
 
 export const NovairSection: React.FC = () => {
   const { lang, t } = useLanguage();
@@ -13,7 +14,7 @@ export const NovairSection: React.FC = () => {
   return (
     <section
       id="novair"
-      className="relative py-24 sm:py-32 bg-novair-bg border-y border-white/10 overflow-hidden"
+      className="relative py-24 sm:py-32 bg-novair-bg/85 backdrop-blur-[2px] border-y border-white/10 overflow-hidden"
     >
       {/* Distinct NOVAIR atmospheric lighting */}
       <div
@@ -58,15 +59,17 @@ export const NovairSection: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={NOVAIR.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-novair-lime text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-[0_0_30px_rgba(200,241,53,0.22)]"
-            >
-              <span>{lang === 'ar' ? 'زيارة موقع NOVAIR المباشر' : 'Visit Live NOVAIR Website'}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            <Magnetic>
+              <a
+                href={NOVAIR.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-novair-lime text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-[0_0_30px_rgba(200,241,53,0.28)]"
+              >
+                <span>{lang === 'ar' ? 'زيارة موقع NOVAIR المباشر' : 'Visit Live NOVAIR Website'}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </Magnetic>
           </div>
         </motion.div>
 
