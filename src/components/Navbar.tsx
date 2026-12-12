@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Globe, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Command, FileText, Globe, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ZSMonogram } from './Monograms';
+
+interface NavbarProps {
+  onOpenCommand: () => void;
+  onOpenResume: () => void;
+}
 
 const NAV_LINKS = [
   { href: '#about', label: { en: 'About', ar: 'نبذة عني' } },
@@ -14,10 +19,12 @@ const NAV_LINKS = [
   { href: '#contact', label: { en: 'Contact', ar: 'تواصل' } },
 ];
 
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand, onOpenResume }) => {
   const { lang, toggleLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,8 +48,15 @@ export const Navbar: React.FC = () => {
           : 'bg-transparent'
       }`}
     >
+      {/* Top Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="h-[2px] bg-gradient-to-r from-cyan-ice via-gold-eng to-novair-lime origin-left"
+        aria-hidden="true"
+      />
+
       <nav
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3"
         aria-label="Primary Navigation"
       >
         {/* Brand */}
@@ -56,14 +70,14 @@ export const Navbar: React.FC = () => {
             <span className="font-display font-bold text-sm sm:text-base tracking-wider text-white">
               ENG. ZEYAD
             </span>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-cyan-ice/90 uppercase mt-0.5 hidden xs:inline">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-cyan-ice/90 uppercase mt-0.5 hidden sm:inline">
               {lang === 'ar' ? 'ذكاء اصطناعي وبرمجيات' : 'AI & SOFTWARE'}
             </span>
           </div>
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
@@ -71,7 +85,7 @@ export const Navbar: React.FC = () => {
               className={
                 item.highlight
                   ? 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider bg-novair-lime/15 text-novair-lime border border-novair-lime/40 hover:bg-novair-lime hover:text-obsidian transition-colors'
-                  : 'px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors'
+                  : 'px-2.5 xl:px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors'
               }
             >
               {t(item.label)}
@@ -80,11 +94,31 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            className="hidden md:inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/10 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+            aria-label="Open quick command palette"
+            title="⌘K / Ctrl+K"
+          >
+            <Command className="w-3.5 h-3.5 text-cyan-ice" />
+            <span>K</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-full border border-cyan-ice/35 bg-cyan-ice/10 hover:bg-cyan-ice hover:text-obsidian text-xs font-mono font-semibold text-cyan-ice transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>CV</span>
+          </button>
+
           <button
             type="button"
             onClick={toggleLang}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-mono font-medium text-slate-100 transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-mono font-medium text-slate-100 transition-colors"
             aria-label={lang === 'en' ? 'Switch to Arabic' : 'Switch to English'}
           >
             <Globe className="w-3.5 h-3.5 text-cyan-ice" />
@@ -129,6 +163,17 @@ export const Navbar: React.FC = () => {
                   {item.highlight && <span className="text-[11px] opacity-80">COMPANY</span>}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onOpenResume();
+                }}
+                className="min-h-[44px] flex items-center justify-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-cyan-ice/15 text-cyan-ice border border-cyan-ice/30 font-mono text-sm font-semibold"
+              >
+                <FileText className="w-4 h-4" />
+                <span>{lang === 'ar' ? 'عرض السيرة الذاتية (CV)' : 'View Verified CV'}</span>
+              </button>
             </div>
           </motion.div>
         )}

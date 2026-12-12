@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, CheckCircle2, Cloud, Code2, Cpu, Trophy } from 'lucide-react';
+import { Award, CheckCircle2, Cloud, Code2, Cpu, GraduationCap, Terminal, Trophy } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/experience';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SectionHeading } from '../components/SectionHeading';
@@ -12,6 +12,10 @@ export const AchievementsSection: React.FC = () => {
     switch (id) {
       case 'robotics-banha':
         return <Trophy className="w-6 h-6 text-gold-eng" />;
+      case 'datacamp-scholarship':
+        return <GraduationCap className="w-5 h-5 text-cyan-ice" />;
+      case 'debugging-race':
+        return <Terminal className="w-5 h-5 text-gold-eng" />;
       case 'aws-data-eng':
         return <Cloud className="w-5 h-5 text-cyan-ice" />;
       case 'icpc-problem-solving':
@@ -47,7 +51,7 @@ export const AchievementsSection: React.FC = () => {
                 className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${
                   isHeroAward
                     ? 'lg:col-span-12 bg-gradient-to-br from-[#191510] via-[#12131A] to-[#0B0E17] border border-gold-eng/40 shadow-[0_0_50px_rgba(229,184,105,0.08)]'
-                    : 'lg:col-span-4 glass-panel'
+                    : 'lg:col-span-6 glass-panel'
                 }`}
               >
                 <div>

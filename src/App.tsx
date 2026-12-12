@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { IntroLoader } from './components/IntroLoader';
 import { Navbar } from './components/Navbar';
+import { TechMarquee } from './components/TechMarquee';
+import { CommandPalette } from './components/CommandPalette';
+import { ResumeModal } from './components/ResumeModal';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { ExperienceSection } from './sections/ExperienceSection';
@@ -14,6 +17,20 @@ import { ContactSection } from './sections/ContactSection';
 import { FooterSection } from './sections/FooterSection';
 
 export const App: React.FC = () => {
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-obsidian text-[#F4F6FA]">
@@ -24,9 +41,13 @@ export const App: React.FC = () => {
           Skip to main content
         </a>
         <IntroLoader />
-        <Navbar />
+        <Navbar
+          onOpenCommand={() => setCommandOpen(true)}
+          onOpenResume={() => setResumeOpen(true)}
+        />
         <main id="main-content">
-          <HeroSection />
+          <HeroSection onOpenResume={() => setResumeOpen(true)} />
+          <TechMarquee />
           <AboutSection />
           <ExperienceSection />
           <ProjectsSection />
@@ -37,6 +58,12 @@ export const App: React.FC = () => {
           <ContactSection />
         </main>
         <FooterSection />
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          onOpenResume={() => setResumeOpen(true)}
+        />
+        <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
       </div>
     </LanguageProvider>
   );

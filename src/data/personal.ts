@@ -16,18 +16,19 @@ export const PERSONAL = {
     ar: 'مش بس بدرس التكنولوجيا، أنا بستخدمها لبناء منتجات حقيقية وحلول ليها تأثير.',
   },
   heroSubheadline: {
-    en: 'Artificial Intelligence Science student at Galala University, full-stack software developer, robotics award recipient, and founder building NOVAIR.',
-    ar: 'طالب علوم الذكاء الاصطناعي بجامعة الجلالة، مطور برمجيات متكامل (Full-Stack)، حاصل على المركز الثاني في بطولة الروبوتات، ومؤسس شركة NOVAIR.',
+    en: 'AI & Computer Science student at Galala University, Full-Stack & Systems Developer (Python, C++23, TypeScript, .NET), Robotics 2nd Place winner, and Founder building NOVAIR.',
+    ar: 'طالب علوم الذكاء الاصطناعي بجامعة الجلالة، مطور برمجيات متكامل وأنظمة (Python، C++23، TypeScript، .NET)، حاصل على المركز الثاني في بطولة الروبوتات، ومؤسس NOVAIR.',
   },
   centralMessage: {
     en: "I don't just learn technology. I use it to build products, solve problems, and create businesses.",
     ar: 'أنا لا أكتفي بتعلّم التكنولوجيا؛ بل أستخدمها لبناء منتجات، وحل مشكلات حقيقية، وتأسيس مشاريع تقنية.',
   },
   positioningTags: [
-    { en: 'AI Science Student (AIAS)', ar: 'طالب علوم الذكاء الاصطناعي' },
-    { en: 'Full-Stack Software Developer', ar: 'مطور برمجيات Full-Stack' },
+    { en: 'AI & Computer Vision', ar: 'الذكاء الاصطناعي والرؤية الحاسوبية' },
+    { en: 'Full-Stack & Systems Dev', ar: 'تطوير Full-Stack والأنظمة' },
     { en: 'Founder of NOVAIR', ar: 'مؤسس NOVAIR' },
-    { en: 'Robotics 2nd Place Winner', ar: 'المركز الثاني — بطولة الروبوتات' },
+    { en: 'Robotics 2nd Place', ar: 'المركز الثاني — الروبوتات' },
+    { en: 'DataCamp Scholar 2026', ar: 'منحة DataCamp 2026' },
   ] as LocalizedText[],
   about: {
     eyebrow: { en: 'ENGINEERING IDENTITY', ar: 'الهوية الهندسية' },
@@ -37,34 +38,34 @@ export const PERSONAL = {
     },
     paragraphs: [
       {
-        en: 'I am Zeyad Esmat Shehata — a Level 3 Artificial Intelligence Science (AIAS) student at Galala University (Class of 2027). My approach to computer science has never been purely theoretical: every concept I study in AI, software architecture, or systems engineering becomes fuel for real software.',
-        ar: 'أنا زياد عصمت شحاتة — طالب بالفرقة الثالثة في كلية علوم الذكاء الاصطناعي (AIAS) بجامعة الجلالة (دفعة 2027). علاقتي بعلوم الحاسب لم تكن نظرية أبداً؛ كل مفهوم أدرسه في الذكاء الاصطناعي أو معمارية البرمجيات يتحول مباشرة إلى أنظمة ومنتجات فعلية.',
+        en: 'I am Zeyad Esmat Shehata — a Level 3 Artificial Intelligence Science (AIAS) student at Galala University (Class of 2027), based in Egypt. My approach to computer science has never been purely theoretical: every concept I study in AI, Computer Vision, Algorithms (BFS, DFS, A*, Greedy), or Systems Engineering becomes fuel for real software.',
+        ar: 'أنا زياد عصمت شحاتة — طالب بالفرقة الثالثة في كلية علوم الذكاء الاصطناعي (AIAS) بجامعة الجلالة (دفعة 2027). علاقتي بعلوم الحاسب لم تكن نظرية أبداً؛ كل مفهوم أدرسه في الذكاء الاصطناعي أو الرؤية الحاسوبية أو الخوارزميات وهندسة الأنظمة يتحول مباشرة إلى برمجيات حقيقية.',
       },
       {
-        en: 'Before writing production web platforms, I spent 9 months hands-on in University IT — diagnosing hardware faults, maintaining operating systems, and solving live technical issues under pressure. That operational discipline carried directly into software development: from contributing to the software side of Galala University’s second-place robotics championship team, to building real-time ordering systems like Rovi Kitchen, auditing full-stack platforms like Calmera, and training models in university ML and NLP labs.',
-        ar: 'قبل بناء المنصات الإنتاجية، اكتسبت خبرة عملية لمدة 9 أشهر في قسم تكنولوجيا المعلومات بالجامعة (University IT) — في صيانة العتاد والبرمجيات وتشخيص الأعطال ودعم المستخدمين. هذا الانضباط العملي انتقل معي إلى تطوير البرمجيات: من المساهمة البرمجية مع فريق جامعة الجلالة الفائز بالمركز الثاني في بطولة الروبوتات، إلى تطوير منظومة الطلبات الحية Rovi Kitchen، والمشاركة في تطوير وتدقيق منصة Calmera، وتدريب النماذج في مقررات تعلم الآلة ومعالجة اللغات الطبيعية.',
+        en: 'Alongside my studies, I work part-time as an Information Technology Support Specialist at Galala University (9 months) — diagnosing hardware, software, and network issues in a live campus environment. That practical discipline carries directly into everything I build: from winning 2nd Place at Banha University’s Robotics Championship and earning the Debugging Race 2024 award, to shipping C++23 Linux desktop plugins (Serpantinum), real-time Firebase ordering platforms (Rovi Kitchen), full-stack commerce apps (Calmera), and Computer Vision / Arduino systems.',
+        ar: 'بالتوازي مع دراستي، أعمل بدوام جزئي كأخصائي دعم فني لتكنولوجيا المعلومات بجامعة الجلالة (9 أشهر) في تشخيص أعطال العتاد والبرمجيات والشبكات. هذا الانضباط العملي ينعكس في كل ما أبنيه: من الفوز بالمركز الثاني في بطولة الروبوتات بجامعة بنها وشهادة Debugging Race 2024، إلى تطوير إضافات لينكس بـ C++23 (Serpantinum)، ومنصات الطلبات الحية (Rovi Kitchen)، وتطبيقات التجارة المتكاملة (Calmera)، ومشاريع الرؤية الحاسوبية و Arduino.',
       },
       {
-        en: 'Today, I am channeling that technical foundation into entrepreneurship by building NOVAIR — a digital product and software engineering company engineered with bilingual precision, modern full-stack architecture, and an international standard of craft.',
-        ar: 'اليوم، أوظّف هذه الخلفية الهندسية في ريادة الأعمال عبر بناء NOVAIR — شركة متخصصة في المنتجات الرقمية وهندسة البرمجيات بمعايير دولية، وبنية تقنية متكاملة تدعم اللغتين العربية والإنجليزية.',
+        en: 'Today, I channel this engineering foundation into entrepreneurship by building NOVAIR — a bilingual digital product and software engineering company delivering modern web platforms, mobile solutions, and applied AI tools.',
+        ar: 'اليوم، أوظّف هذه الخلفية الهندسية في ريادة الأعمال عبر بناء NOVAIR — شركة متخصصة في المنتجات الرقمية وهندسة البرمجيات وتطبيقات الذكاء الاصطناعي ثنائية اللغة بمعايير احترافية دولية.',
       },
     ] as LocalizedText[],
   },
   education: {
     university: { en: 'Galala University', ar: 'جامعة الجلالة' },
     degree: {
-      en: 'B.Sc. in Artificial Intelligence Science (AIAS)',
-      ar: 'بكالوريوس علوم الذكاء الاصطناعي (AIAS)',
+      en: 'B.Sc. in Computer Science — Artificial Intelligence (AIAS)',
+      ar: 'بكالوريوس علوم الحاسب والذكاء الاصطناعي (AIAS)',
     },
     level: { en: 'Third Year — Level 3', ar: 'الفرقة الثالثة — المستوى الثالث' },
     expectedGraduation: { en: 'Expected Graduation: 2027', ar: 'التخرج المتوقع: 2027' },
     coursework: [
-      { en: 'Machine Learning & Model Training', ar: 'تعلم الآلة وتدريب النماذج' },
+      { en: 'Machine Learning & Computer Vision', ar: 'تعلم الآلة والرؤية الحاسوبية' },
       { en: 'Natural Language Processing (NLP)', ar: 'معالجة اللغات الطبيعية (NLP)' },
-      { en: 'Computer Architecture', ar: 'معمارية الحاسب' },
-      { en: 'Software Engineering', ar: 'هندسة البرمجيات' },
-      { en: 'Data Structures & Algorithms', ar: 'هياكل البيانات والخوارزميات' },
-      { en: 'Computer Networks & Systems', ar: 'شبكات وأنظمة الحاسب' },
+      { en: 'Data Structures & Algorithms (BFS, DFS, A*)', ar: 'هياكل البيانات والخوارزميات' },
+      { en: 'Computer Architecture & Software Engineering', ar: 'معمارية الحاسب وهندسة البرمجيات' },
+      { en: 'Probability, Statistics & Discrete Math', ar: 'الاحتمالات والإحصاء والرياضيات المتقطعة' },
+      { en: 'Cloud Computing & AWS Data Engineering', ar: 'الحوسبة السحابية وهندسة بيانات AWS' },
     ] as LocalizedText[],
   },
   languages: [
@@ -78,6 +79,6 @@ export const PERSONAL = {
     phoneHref: 'tel:+201094358434',
     github: 'https://github.com/zeyad-shehata',
     linkedin: 'https://www.linkedin.com/in/zeyad-shehata-5aa22133a',
-    location: { en: 'Egypt — Galala University', ar: 'مصر — جامعة الجلالة' },
+    location: { en: 'Al Mansurah / Galala University — Egypt', ar: 'المنصورة / جامعة الجلالة — مصر' },
   },
 };

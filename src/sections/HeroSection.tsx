@@ -1,12 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Sparkles, Terminal } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, FileText, Github, Linkedin, Sparkles, Terminal } from 'lucide-react';
 import { PERSONAL } from '../data/personal';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NeuralCanvas } from '../components/NeuralCanvas';
 import { NovairMonogram } from '../components/Monograms';
+import { SpotlightCard } from '../components/SpotlightCard';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenResume: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   const { lang, t } = useLanguage();
 
   return (
@@ -104,6 +109,15 @@ export const HeroSection: React.FC = () => {
               >
                 <span>{lang === 'ar' ? 'تواصل معي' : "Let's Connect"}</span>
               </a>
+
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded-xl bg-white/[0.03] hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white font-mono text-xs sm:text-sm transition-colors"
+              >
+                <FileText className="w-4 h-4 text-cyan-ice" />
+                <span>{lang === 'ar' ? 'السيرة الذاتية' : 'View CV'}</span>
+              </button>
             </motion.div>
 
             {/* Socials */}
@@ -144,7 +158,7 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="lg:col-span-5 relative"
           >
-            <div className="relative aspect-square max-w-[440px] mx-auto rounded-3xl glass-panel p-4 sm:p-6 overflow-hidden">
+            <SpotlightCard className="relative aspect-square max-w-[440px] mx-auto rounded-3xl glass-panel p-4 sm:p-6">
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
                 <span className="inline-flex items-center gap-1.5">
                   <Terminal className="w-3.5 h-3.5 text-cyan-ice" />
@@ -181,7 +195,7 @@ export const HeroSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
         </div>
       </div>
